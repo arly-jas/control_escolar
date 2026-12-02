@@ -1,0 +1,63 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sistema de Control Escolar</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}" />
+  </head>
+  <body>
+    <header>
+      <nav
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+        "
+      >
+        <a
+          class="navbar-brand"
+          href="{% url 'lista_alumnos' %}"
+          style="
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.2rem;
+          "
+          >Control Escolar</a
+        >
+        <div>
+          {% if user.is_authenticated %}
+          <span style="color: white; margin-right: 15px"
+            >Usuario: {{ user.username }}</span
+          >
+          <form
+            action="{% url 'logout' %}"
+            method="post"
+            class="form-salir"
+            style="display: inline"
+          >
+            {% csrf_token %}
+            <button type="submit">Cerrar Sesión</button>
+          </form>
+          {% else %}
+          <a
+            href="{% url 'login' %}"
+            style="color: white; text-decoration: none; font-weight: 600"
+            >Iniciar Sesión</a
+          >
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <!-- Contenido Principal envuelto -->
+    <main>
+      {% if messages %} {% for message in messages %}
+      <div class="mensaje-exito" style="margin-bottom: 20px">{{ message }}</div>
+      {% endfor %} {% endif %} {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
